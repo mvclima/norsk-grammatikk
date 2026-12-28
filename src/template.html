@@ -6,7 +6,7 @@
 <title>Norsk Grammatikk</title>
 <meta name="description" content="Norwegian (bokmål) grammar from A1 to B1, one page per topic: rules, tables, examples and common mistakes.">
 <meta name="theme-color" content="#e2412b">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2022%2016'><rect%20width='22'%20height='16'%20fill='%23BA0C2F'/><path%20d='M6%200h4v16H6zM0%206h22v4H0z'%20fill='%23fff'/><path%20d='M7%200h2v16H7zM0%207h22v2H0z'%20fill='%2300205B'/></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='66%2071%20380%20380'><rect%20x='66'%20y='71'%20width='380'%20height='380'%20rx='72'%20fill='%23BA0C2F'/><path%20d='M256%20170c-34-26-82-36-146-34v214c64-2%20112%208%20146%2034%2034-26%2082-36%20146-34V136c-64-2-112%208-146%2034z'%20fill='%23fff'/><path%20d='M256%20170v214'%20stroke='%2300205B'%20stroke-width='24'/><path%20d='M150%20205c26%201%2046%206%2066%2015M150%20275c26%201%2046%206%2066%2015M362%20205c-26%201-46%206-66%2015M362%20275c-26%201-46%206-66%2015'%20stroke='%2300205B'%20stroke-width='22'%20stroke-linecap='round'%20fill='none'/></svg>">
 <meta property="og:title" content="Norsk Grammatikk">
 <meta property="og:description" content="Norwegian (bokmål) grammar from A1 to B1, one page per topic: rules, tables, examples and common mistakes.">
 <meta property="og:type" content="website">
@@ -166,7 +166,7 @@ function side(cur,lv){if(resume&&cur===resume.id)resume=null;const open=new Set(
   if(lv){Object.keys(LV).forEach(l=>open.delete(l));open.add(lv)}
   if(BY[cur]){const c=BY[cur].lv,i=groups(c).findIndex(g=>g.some(t=>t.id===cur));[...open].forEach(k=>{if(k.startsWith(c+'/'))open.delete(k)});open.add(c+'/'+i)}
   const links=g=>g.map(t=>`<a href="#${t.id}"${cur===t.id?' class="on" aria-current="page"':''}>${esc(tt(t))}</a>`).join('');
-  const flag=document.querySelector('link[rel=icon]').getAttribute('href');
+  const flag="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2022%2016'><rect%20width='22'%20height='16'%20fill='%23BA0C2F'/><path%20d='M6%200h4v16H6zM0%206h22v4H0z'%20fill='%23fff'/><path%20d='M7%200h2v16H7zM0%207h22v2H0z'%20fill='%2300205B'/></svg>";
   $('side').innerHTML=`<a class="brand" href="#home"><img src="${flag}" alt="">Norsk Grammatikk</a>`+[['home','Index',I.home],['find','Search',I.find],['saved','Saved',I.save]].map(([h,n,p])=>`<a href="#${h}"${cur===h?' class="on" aria-current="page"':''}>${ico(p)}${n}${h==='saved'&&saved.length?` (${saved.length})`:''}</a>`).join('')
   +(resume?`<div class="gow"><a class="go" href="#${resume.id}"><span><small>Continue where you left off</small>${esc(tt(resume))}</span>${chip(resume.lv)}</a><button type="button" id="gox" aria-label="Remove Continue where you left off" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`:'')
   +Object.keys(LV).map(l=>`<details name="lv" data-l="${l}"${open.has(l)?' open':''}><summary><span class="dot" style="--c:var(--${l})"></span>${LV[l][lang]}<small>${inLv(l).length}</small></summary>${groups(l).length<2?links(inLv(l)):groups(l).map((g,i)=>`<details class="sg" name="g-${l}" data-l="${l}/${i}"${open.has(l+'/'+i)?' open':''}><summary>${esc(gg(g[0]))}<small>${g.length}</small></summary>${links(g)}</details>`).join('')}</details>`).join('');
