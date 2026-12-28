@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norsk Grammatikk</title>
+<meta name="description" content="Norwegian (bokmål) grammar from A1 to B1, one page per topic: rules, tables, examples and common mistakes.">
+<meta name="theme-color" content="#e2412b">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2022%2016'><rect%20width='22'%20height='16'%20fill='%23BA0C2F'/><path%20d='M6%200h4v16H6zM0%206h22v4H0z'%20fill='%23fff'/><path%20d='M7%200h2v16H7zM0%207h22v2H0z'%20fill='%2300205B'/></svg>">
+<meta property="og:title" content="Norsk Grammatikk">
+<meta property="og:description" content="Norwegian (bokmål) grammar from A1 to B1, one page per topic: rules, tables, examples and common mistakes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mvclima.github.io/norsk-grammatikk/">
+<meta property="og:image" content="https://mvclima.github.io/norsk-grammatikk/assets/thumbnail.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* Same family as Norsk Flashcards: "Salg" red, snow white, Rubik + Inter, one colour per level. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f8,#12161b);--card:light-dark(#fff,#1d232b);--ink:light-dark(#15191e,#eef1f4);
+--mut:light-dark(#5b6570,#9aa5b0);--line:light-dark(#dde2e7,#2c343e);--red:#e2412b;--redt:light-dark(#c22f1b,#ff8472);
+--A1:light-dark(#18855a,#4fd49a);--A2:light-dark(#2563c9,#6ea2ff);--B1:light-dark(#5b4bb7,#a99bff);--P:light-dark(#b4531a,#ff9a5c);
+--ok:light-dark(#13744d,#4fd49a);--mark:light-dark(#ffe28a,#6b5410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--redt)}h1,h2,h3{font-family:Rubik,system-ui,sans-serif;text-wrap:balance}
+button,input{font:500 16px Inter,system-ui,sans-serif;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:currentColor;flex:none}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+
+nav.side{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-right:1px solid var(--line);padding:16px 12px 32px;z-index:20}
+.side>a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}
+.side a:hover{background:var(--bg)}.side>a.on{background:var(--red);color:#fff}
+.side>a.brand{font:700 20px Rubik,sans-serif;color:var(--redt);margin-bottom:6px}.brand img{width:26px;border-radius:3px}
+.side details{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.side details+details{margin-top:4px;padding-top:4px}
+.side summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;cursor:pointer;list-style:none;font-weight:600}
+.side summary::-webkit-details-marker{display:none}.side summary:hover{background:var(--bg)}
+.side summary small{margin-left:auto;color:var(--mut);font-weight:400;font-size:14px}.side summary::after{content:'▾';color:var(--mut);font-size:12px}.side [open]>summary::after{content:'▴'}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.side h3{font:600 13px Inter,sans-serif;color:var(--mut);margin:12px 12px 2px}
+.side .sg,.side .sg+.sg{border:0;margin:0;padding:0}.side .sg summary{min-height:40px;font-size:14.5px;line-height:1.3;font-weight:500}.side .sg summary small{font-size:13px}.side .sg[open]>summary{font-weight:600}.side .sg a{margin-left:12px}.side .sg[open]{padding-bottom:6px}
+.side details a{display:block;padding:7px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+.side details a.on{background:var(--red);color:#fff;font-weight:600}
+.scrim{display:none}
+
+header{background:var(--red);color:#fff}
+.band{max-width:872px;margin:0 auto;padding-inline:max(4vw,16px)}
+header .band{padding-block:16px 22px}
+.top{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px}
+.crumb{flex:1;font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crumb a{color:#fff}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;flex:none;border:1px solid rgba(255,255,255,.7);border-radius:12px;background:none;color:#fff;text-decoration:none}
+.ib[aria-pressed=true]{background:#fff;color:var(--red)}header :focus-visible{outline-color:#fff}
+#menu{display:none}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.7);border-radius:12px;overflow:hidden;flex:none}
+.lang button{min-height:42px;padding:0 11px;border:0;background:none;color:#fff;font-weight:600;font-size:14px}.lang button.on{background:#fff;color:var(--red)}.lang button:focus-visible{outline-offset:-5px}
+h1{font-weight:700;font-size:clamp(27px,5vw,40px);line-height:1.1;margin:0}h1:focus-visible{outline:0}
+header p{margin:8px 0 0;font-size:17px}
+main{padding-block:clamp(20px,3vw,36px) 64px}
+
+.find{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;color:var(--mut);margin-bottom:22px}
+.find:focus-within{outline:3px solid var(--red);outline-offset:1px}
+.find input{flex:1;min-height:52px;border:0;background:none;outline:0;color:var(--ink);font-size:17px}
+.gow{display:flex;margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.gow:hover{border-color:var(--red)}#gox{flex:none;width:40px;border:0;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center;padding:0}#gox:hover{background:var(--bg);color:var(--ink)}#gox:focus-visible,.gow a:focus-visible{outline-offset:-3px}
+.side a.go{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 10px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.35}.go small{display:block;color:var(--mut);font-weight:400;font-size:13px}.go small{white-space:nowrap}.go>span:first-child{min-width:0}.go .chip{flex:none;align-self:flex-end}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.lvs section{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lvs h2{margin:0;font-size:24px}.lvs h2 a{display:flex;align-items:baseline;gap:10px;padding:14px 18px;background:var(--c);color:light-dark(#fff,#12161b);text-decoration:none}
+.lvs h2 small{font:500 15px Inter,sans-serif;margin-left:auto}
+.lvs ul{list-style:none;margin:0;padding:6px 0}.lvs li a{display:flex;gap:10px;justify-content:space-between;padding:9px 18px;color:var(--ink);text-decoration:none;font-weight:500}.lvs li a:hover{background:var(--bg)}.lvs li span{color:var(--mut);font-weight:400}
+
+.grp{scroll-margin-top:16px;margin:0 0 26px}.grp h2{font-size:20px;margin:0 0 10px}
+.list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.list a{display:flex;gap:14px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--ink);text-decoration:none;font-weight:600}
+.list a:hover,.go:hover{border-color:var(--red)}.list b.n{color:var(--redt);font-family:Rubik,sans-serif;min-width:1.4em;text-align:right}
+.list small{display:block;color:var(--mut);font-weight:400;font-size:14.5px}
+.res .ex{display:block;font-weight:400;font-size:15px;color:var(--mut);margin-top:3px}
+.list .chip{margin-left:auto;align-self:center;flex:none}
+.chip{display:inline-block;font:600 12.5px/1 Inter,sans-serif;padding:4px 8px;border-radius:99px;background:var(--c);color:light-dark(#fff,#12161b)}
+
+article{font-size:16.5px}article p,article li{max-width:70ch;overflow-wrap:anywhere}
+article>p:first-child{font-size:18.5px;line-height:1.55;margin-top:0}
+article h2{font-size:21px;line-height:1.2;margin:32px 0 10px}
+article i{font-style:italic;font-weight:500}article ul,article ol{padding-left:22px;margin:10px 0}article li{margin:7px 0}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+th{font-weight:600;text-align:left;background:var(--line);font-size:14.5px}th,td{padding:10px 14px;vertical-align:top}tbody tr+tr td{border-top:1px solid var(--line)}
+td:first-child{font-weight:500}table[data-c="4"]{min-width:540px}table[data-c="5"]{min-width:660px}table[data-c="8"]{min-width:820px}
+.qt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:none!important}.qt>b:first-child{color:var(--redt)}
+ul.mist{list-style:none;padding:0;display:grid;gap:8px}ul.mist li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0;max-width:none}
+ul.mist s{color:var(--redt);text-decoration-thickness:1px}ul.mist i{color:var(--ok);font-style:normal;font-weight:600}
+blockquote{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px}
+.rel{border-top:1px solid var(--line);margin-top:36px;padding-top:20px}.rel h2{font-size:18px;margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags a{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 15px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}.tags a:hover{border-color:var(--red)}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}.pn a{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}.pn a:hover{border-color:var(--red)}.pn small{display:block;color:var(--mut);font-weight:400}.pn .nx{text-align:right;grid-column:2}
+.mutd{color:var(--mut)}
+@media(max-width:960px){.app{display:block}#menu{display:inline-grid}
+nav.side{position:fixed;inset:0 auto 0 0;height:auto;width:min(320px,86vw);visibility:hidden;transform:translateX(-105%);transition:transform .22s,visibility .22s}
+body.nav nav.side{transform:none;visibility:visible}body.nav{overflow:hidden}body.nav .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}}
+@media(max-width:560px){th,td{padding:9px 11px}table{font-size:15px}article>p:first-child{font-size:17.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="side" id="side" aria-label="Main menu"></nav>
+<div class="scrim" id="scrim"></div>
+<div>
+<header><div class="band">
+<div class="top"><button class="ib" id="menu" type="button" aria-label="Open menu" aria-controls="side"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+<div class="crumb" id="crumb"></div>
+<button class="ib" id="star" type="button" aria-label="Save this topic" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+<a class="ib" id="sb" href="#find" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></a>
+<div class="lang" role="group" aria-label="Language of the titles"><button type="button" data-l="no">NO</button><button type="button" data-l="en">EN</button></div></div>
+<h1 id="h" tabindex="-1">Norsk Grammatikk</h1><p id="sub"></p>
+</div></header>
+<main class="band" id="main"></main>
+</div></div>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent),TP=D.topics,BY=Object.fromEntries(TP.map((t,k)=>(t.k=k,[t.id,t])));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ng-'+k))??d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem('ng-'+k,JSON.stringify(v))}catch(e){}};
+const LV={A1:{h:'a1',en:'A1',no:'A1'},A2:{h:'a2',en:'A2',no:'A2'},B1:{h:'b1',en:'B1',no:'B1'},P:{h:'pron',en:'Pronunciation',no:'Uttale'}};
+let lang=get('lang','en'),saved=get('saved',[]).filter(i=>BY[i]),q='',hot='';
+const tt=t=>lang==='no'&&t.no?t.no:t.t,st=t=>t.no?(lang==='no'?t.t:t.no):'',gg=t=>lang==='no'?t.gn:t.g;
+const inLv=l=>TP.filter(t=>t.lv===l),groups=l=>{const m=new Map;inLv(l).forEach(t=>m.has(t.g)?m.get(t.g).push(t):m.set(t.g,[t]));return[...m.values()]};
+const ico=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const I={home:'M12 3l9 8h-2.5v9H14v-6h-4v6H5.500v-9H3z',find:'M10 3a7 7 0 0 1 5.600 11.200l5.100 5.100-1.400 1.400-5.100-5.100A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',save:'M6 3h12v18l-6-4.500L6 21z'};
+/* topics that link to a topic, both ways */
+const REL={};TP.forEach(t=>REL[t.id]=new Set);TP.forEach(t=>{for(const m of t.h.matchAll(/href="#([a-z0-9-]+)"/g))if(BY[m[1]]){REL[t.id].add(m[1]);REL[m[1]].add(t.id)}});
+
+/* ---- search: without special letters a query also finds them (vaere, gar), with them it is exact ---- */
+const FOLD={'æ':'ae','ø':'o','å':'a','é':'e','ó':'o','ü':'u','’':"'",'“':'"','”':'"'};
+const fold=(s,ex)=>{let o='',m=[];for(let i=0;i<s.length;i++){let c=s[i].toLowerCase();if(!ex||c==='’')c=FOLD[c]||c;for(const x of c){o+=x;m.push(i)}}return[o,m]};
+const isL=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
+/* short words only match whole; longer ones match from the start of a word */
+const hits=(s,ws,ex)=>{const[f,m]=fold(s,ex),r=[];for(const w of ws){let i=-1,ok=false;while((i=f.indexOf(w,i+1))>-1){if(isL(f[i-1]))continue;if(w.length<4&&isL(f[i+w.length]))continue;ok=true;r.push([m[i],m[i+w.length-1]+1])}if(!ok)return null}return r.sort((a,b)=>a[0]-b[0])};
+const paint=(s,r)=>{let o='',p=0;for(const[a,b]of r){if(a<p)continue;o+=esc(s.slice(p,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';p=b}return o+esc(s.slice(p))};
+const words=v=>{const ex=/[æøå]/i.test(v);return[fold(v.trim(),ex)[0].split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)),ex]};
+let IX;const index=()=>IX||(IX=TP.map(t=>{const d=document.createElement('div');d.innerHTML=t.h;return{t,b:[...d.querySelectorAll('p,li,tr,h2')].filter(e=>!(e.tagName==='P'&&e.closest('li,td'))).map(e=>e.tagName==='TR'?[...e.cells].map(c=>c.textContent).filter(Boolean).join(' | '):e.textContent)}}));
+function find(v){const[ws,ex]=words(v);if(!ws.length)return[];const out=[];
+  for(const{t,b}of index()){let s=0;const a=hits(t.t,ws,ex),n=t.no&&hits(t.no,ws,ex),g=hits(t.g+' '+t.gn,ws,ex);if(a)s+=a[0][0]===0?120:90;if(n)s+=70;if(g)s+=15;
+    const ex2=[];let c=0;for(const x of b){const h=hits(x,ws,ex);if(h){c++;if(ex2.length<2)ex2.push([x,h])}}
+    if(!s&&!c&&ws.length>1&&hits([t.t,t.no,...b].join(' '),ws,ex))s=1;
+    if(s||c)out.push({t,s:s+Math.min(c,12),x:ex2})}
+  return out.sort((a,b)=>b.s-a.s||a.t.k-b.t.k)}
+const clip=(x,h)=>{if(x.length<170)return paint(x,h);const a=Math.max(0,h[0][0]-60),e=Math.min(x.length,a+165);return(a?'… ':'')+paint(x.slice(a,e),h.filter(r=>r[0]>=a&&r[1]<=e).map(r=>[r[0]-a,r[1]-a]))+(e<x.length?' …':'')};
+function markIn(root,v){const[ws,ex]=words(v);if(!ws.length)return null;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+  for(const n of ns){const r=ws.flatMap(w=>hits(n.data,[w],ex)||[]).sort((a,b)=>a[0]-b[0]);if(r.length){const s=document.createElement('span');s.innerHTML=paint(n.data,r);n.replaceWith(...s.childNodes)}}
+  return root.querySelector('mark')}
+
+/* ---- pieces ---- */
+const item=(t,n,c)=>`<li><a href="#${t.id}">${n?`<b class="n">${n}</b>`:''}<span>${esc(tt(t))}${st(t)?`<small lang="${lang==='no'?'en':'no'}">${esc(st(t))}</small>`:''}</span>${c?chip(t.lv):''}</a></li>`;
+const chip=l=>`<span class="chip" style="--c:var(--${l})">${LV[l][lang]}</span>`;
+const box=()=>`<label class="find">${ico(I.find)}<input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search a rule, a word or an example" aria-label="Search" value="${esc(q)}"></label>`;
+const gid=(l,k)=>LV[l].h+'-g'+(k+1);
+/* topic of the last visit: offered in the menu until it is opened */
+let resume=BY[get('last','')];
+function side(cur,lv){if(resume&&cur===resume.id)resume=null;const open=new Set([...document.querySelectorAll('.side details[open]')].map(d=>d.dataset.l));
+  if(lv){Object.keys(LV).forEach(l=>open.delete(l));open.add(lv)}
+  if(BY[cur]){const c=BY[cur].lv,i=groups(c).findIndex(g=>g.some(t=>t.id===cur));[...open].forEach(k=>{if(k.startsWith(c+'/'))open.delete(k)});open.add(c+'/'+i)}
+  const links=g=>g.map(t=>`<a href="#${t.id}"${cur===t.id?' class="on" aria-current="page"':''}>${esc(tt(t))}</a>`).join('');
+  const flag=document.querySelector('link[rel=icon]').getAttribute('href');
+  $('side').innerHTML=`<a class="brand" href="#home"><img src="${flag}" alt="">Norsk Grammatikk</a>`+[['home','Index',I.home],['find','Search',I.find],['saved','Saved',I.save]].map(([h,n,p])=>`<a href="#${h}"${cur===h?' class="on" aria-current="page"':''}>${ico(p)}${n}${h==='saved'&&saved.length?` (${saved.length})`:''}</a>`).join('')
+  +(resume?`<div class="gow"><a class="go" href="#${resume.id}"><span><small>Continue where you left off</small>${esc(tt(resume))}</span>${chip(resume.lv)}</a><button type="button" id="gox" aria-label="Remove Continue where you left off" title="Remove"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`:'')
+  +Object.keys(LV).map(l=>`<details name="lv" data-l="${l}"${open.has(l)?' open':''}><summary><span class="dot" style="--c:var(--${l})"></span>${LV[l][lang]}<small>${inLv(l).length}</small></summary>${groups(l).length<2?links(inLv(l)):groups(l).map((g,i)=>`<details class="sg" name="g-${l}" data-l="${l}/${i}"${open.has(l+'/'+i)?' open':''}><summary>${esc(gg(g[0]))}<small>${g.length}</small></summary>${links(g)}</details>`).join('')}</details>`).join('');
+  const on=$('side').querySelector('details .on');if(on){const s=$('side'),y=on.offsetTop;if(y<s.scrollTop+60||y>s.scrollTop+s.clientHeight-80)s.scrollTop=y-s.clientHeight/3}}
+const head=(h,sub,crumb)=>{$('h').textContent=h;$('sub').textContent=sub||'';$('sub').hidden=!sub;$('crumb').innerHTML=crumb||'';document.title=h==='Norsk Grammatikk'?h:h+' · Norsk Grammatikk'};
+const home='<a href="#home">Index</a>';
+
+/* ---- pages ---- */
+function pHome(){head('Norsk Grammatikk','Norwegian grammar (bokmål) from A1 to B1, one page per topic');
+  return `<div class="lvs">${Object.keys(LV).map(l=>`<section style="--c:var(--${l})"><h2><a href="#${LV[l].h}">${LV[l][lang]}<small>${inLv(l).length} topics</small></a></h2><ul>${groups(l).map((g,k)=>`<li><a href="#${gid(l,k)}">${esc(gg(g[0]))}<span>${g.length}</span></a></li>`).join('')}</ul></section>`).join('')}</div>`}
+function pLevel(l){head(LV[l][lang],inLv(l).length+' topics, from simplest to most complex within each group',home);let n=0;
+  return(l==='P'?`<p class="mutd">${esc(D.pron)}</p>`:'')+groups(l).map((g,k)=>`<section class="grp" id="${gid(l,k)}"><h2>${esc(gg(g[0]))}</h2><ul class="list">${g.map(t=>item(t,++n)).join('')}</ul></section>`).join('')}
+function pSaved(){head('Saved','Topics you marked to come back to',home);return saved.length?`<ul class="list">${saved.map(i=>item(BY[i],0,1)).join('')}</ul>`:'<p class="mutd">Nothing saved yet. Open a topic and tap the bookmark at the top of the page.</p>'}
+function results(){const r=find(q);$('res').innerHTML=!q.trim()?'<p class="mutd">Search in English or Norwegian. You can type without special letters: <b>vaere</b> finds <b>være</b>.</p>':r.length?`<p class="mutd">${r.length} ${r.length===1?'topic':'topics'}</p><ul class="list res">${r.map(({t,x})=>`<li><a href="#${t.id}" data-q="1"><span style="flex:1">${esc(tt(t))}${x.map(([s,h])=>`<span class="ex">${clip(s,h)}</span>`).join('')}</span>${chip(t.lv)}</a></li>`).join('')}</ul>`:`<p class="mutd">No topic has “${esc(q)}”. Try one word, or the basic form of it.</p>`}
+function pFind(){head('Search','Every rule, table and example in the '+TP.length+' topics',home);return box()+'<div id="res" aria-live="polite"></div>'}
+function pTopic(t){head(tt(t),st(t),`<a href="#${LV[t.lv].h}">${LV[t.lv][lang]}</a> · <a href="#${gid(t.lv,groups(t.lv).findIndex(g=>g[0].g===t.g))}">${esc(gg(t))}</a>`);set('last',t.id);
+  const p=TP[t.k-1],n=TP[t.k+1],r=[...REL[t.id]].map(i=>BY[i]).sort((a,b)=>a.k-b.k);
+  return`<article>${t.h}</article>`+(r.length?`<section class="rel"><h2>Related topics</h2><div class="tags">${r.map(x=>`<a href="#${x.id}"><span class="dot" style="--c:var(--${x.lv})"></span>${esc(tt(x))}</a>`).join('')}</div></section>`:'')
+  +`<nav class="pn" aria-label="Previous and next topic">${p?`<a href="#${p.id}"><small>← Previous</small>${esc(tt(p))}</a>`:''}${n?`<a class="nx" href="#${n.id}"><small>Next →</small>${esc(tt(n))}</a>`:''}</nav>`
+  +(t.lv!=='P'?'<p class="mutd" style="margin-top:22px">Practise this topic with exercises in <a href="https://mvclima.github.io/norsk-flashcards/#grammar">Norsk Flashcards</a>.</p>':'')}
+
+/* ---- routing: plain #names, so every page has its own link ---- */
+const starUI=t=>{$('star').hidden=!t;if(t){const on=saved.includes(t.id);$('star').setAttribute('aria-pressed',on);$('star').setAttribute('aria-label',on?'Remove from Saved':'Save this topic');$('star').querySelector('path').setAttribute('fill',on?'currentColor':'none')}};
+const pos={};let here='',click=false;history.scrollRestoration='manual';
+function route(keep){let h=location.hash.slice(1)||'home',t=BY[h],anchor='',lv=t&&t.lv;const m=h.match(/^(a1|a2|b1|pron)(-g\d+)?$/);
+  if(m){lv=Object.keys(LV).find(l=>LV[l].h===m[1]);anchor=m[2]?h:''}else if(!t&&!['home','find','saved'].includes(h))h='home';
+  $('main').innerHTML=t?pTopic(t):lv?pLevel(lv):h==='find'?pFind():h==='saved'?pSaved():pHome();
+  here=h;side(t||!lv?h:'',lv);document.body.classList.remove('nav');
+  starUI(t);
+  document.querySelectorAll('.lang button').forEach(b=>{const o=b.dataset.l===lang;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+  if(h==='find'){results();if(!keep){const i=$('q');i.focus();i.setSelectionRange(q.length,q.length)}}
+  if(keep)return;
+  let y=click?0:pos[h]||0,el=anchor&&click?$(anchor):null;
+  if(t&&hot){const mk=markIn($('main').querySelector('article'),hot);if(mk){const d=mk.closest('tr,li,p,h2')||mk;y=Math.max(0,d.getBoundingClientRect().top+scrollY-innerHeight/3)}}
+  hot='';if(el)el.scrollIntoView();else scrollTo(0,y);if(click&&h!=='find'&&h!=='home')$('h').focus({preventScroll:true});click=false}
+addEventListener('scroll',()=>{if(here)pos[here]=scrollY},{passive:true});
+addEventListener('hashchange',()=>{here='';route()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){click=true;hot=a.dataset.q?q:'';if(a.getAttribute('href')===location.hash){e.preventDefault();route()}}});
+document.addEventListener('input',e=>{if(e.target.id!=='q')return;q=e.target.value;try{sessionStorage.setItem('ng-q',q)}catch(x){}results()});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;set('lang',lang);route(true)});
+$('side').addEventListener('click',e=>{if(!e.target.closest('#gox'))return;if(get('last','')===resume.id)set('last','');resume=null;$('side').querySelector('.gow').remove();$('side').querySelector('a[href="#saved"]').focus({preventScroll:true})});
+$('star').onclick=()=>{saved=saved.includes(here)?saved.filter(i=>i!==here):[...saved,here];set('saved',saved);starUI(BY[here]);side(here,BY[here].lv)};
+$('menu').onclick=()=>{document.body.classList.add('nav');($('side').querySelector('details .on')||$('side').querySelector('a')).focus({preventScroll:true})};$('scrim').onclick=()=>document.body.classList.remove('nav');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav')){document.body.classList.remove('nav');$('menu').focus();return}
+  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='/'){e.preventDefault();click=true;if(here==='find')$('q').focus();else location.hash='find';return}
+  const t=BY[here],n=t&&!e.target.closest('.tw')&&(e.key==='ArrowLeft'?TP[t.k-1]:e.key==='ArrowRight'?TP[t.k+1]:null);if(n){click=true;location.hash=n.id}});
+try{q=sessionStorage.getItem('ng-q')||''}catch(e){}
+route();
+}</script>
+</body>
+</html>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
