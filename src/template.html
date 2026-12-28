@@ -186,7 +186,7 @@ function pTopic(t){head(tt(t),st(t),`<a href="#${LV[t.lv].h}">${LV[t.lv][lang]}<
   const p=TP[t.k-1],n=TP[t.k+1],r=[...REL[t.id]].map(i=>BY[i]).sort((a,b)=>a.k-b.k);
   return`<article>${t.h}</article>`+(r.length?`<section class="rel"><h2>Related topics</h2><div class="tags">${r.map(x=>`<a href="#${x.id}"><span class="dot" style="--c:var(--${x.lv})"></span>${esc(tt(x))}</a>`).join('')}</div></section>`:'')
   +`<nav class="pn" aria-label="Previous and next topic">${p?`<a href="#${p.id}"><small>← Previous</small>${esc(tt(p))}</a>`:''}${n?`<a class="nx" href="#${n.id}"><small>Next →</small>${esc(tt(n))}</a>`:''}</nav>`
-  +(t.lv!=='P'?'<p class="mutd" style="margin-top:22px">Practise this topic with exercises in <a href="https://mvclima.github.io/norsk-flashcards/#grammar">Norsk Flashcards</a>.</p>':'')}
+  +(t.lv!=='P'?'<p class="mutd" style="margin-top:22px"><a href="https://mvclima.github.io/norsk-flashcards/#grammar/'+t.id+'" target="_blank" rel="noopener">Practise this topic in Norsk Flashcards ↗</a></p>':'')}
 
 /* ---- routing: plain #names, so every page has its own link ---- */
 const starUI=t=>{$('star').hidden=!t;if(t){const on=saved.includes(t.id);$('star').setAttribute('aria-pressed',on);$('star').setAttribute('aria-label',on?'Remove from Saved':'Save this topic');$('star').querySelector('path').setAttribute('fill',on?'currentColor':'none')}};
