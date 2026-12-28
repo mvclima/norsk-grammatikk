@@ -3,7 +3,7 @@
   "short_name": "Grammatikk",
   "description": "Norwegian (bokmål) grammar from A1 to B1, one page per topic: rules, tables, examples and common mistakes.",
   "lang": "en",
-  "id": "./",
+  "id": "/norsk-grammatikk/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
