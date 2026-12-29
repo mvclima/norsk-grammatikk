@@ -11,7 +11,7 @@ A free web app with Norwegian (Bokmål) grammar from A1 to B1, one page per topi
 - **Search** in every rule, table and example, also without special letters (*vaere* finds *være*).
 - **Saved** topics, and a shortcut to where you left off.
 - **NO / EN** switch for the titles, light and dark mode.
-- Works on phone and computer, can be installed as an app and works offline. No account.
+- Works on phone and computer, can be installed as an app (**Install app** in the menu) and works offline. No account.
 
 ## Files
 
