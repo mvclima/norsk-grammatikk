@@ -1,7 +1,7 @@
 {
  "rev": {
   "A1": 94,
-  "A2": 135,
+  "A2": 136,
   "B1": 68,
   "Pronunciation": 27
  },
@@ -464,6 +464,15 @@
    "g": "Verbs often confused",
    "gn": "Verb som ofte forveksles",
    "h": "<p>All four translate <i>change</i>, but there are two different ideas. With <b>endre / forandre</b>, the thing stays and becomes different. With <b>skifte / bytte</b>, one thing goes out and another comes in.</p><div class=\"tw\"><table data-c=\"3\"><thead><tr><th>Verb</th><th>Meaning</th><th>Examples</th></tr></thead><tbody><tr><td>endre</td><td>modify, adjust; neutral, common at work and in writing</td><td><i>Vi må endre planen.</i> · <i>Kan du endre passordet?</i></td></tr><tr><td>forandre</td><td>change, transform; common for people, life and bigger changes</td><td><i>Barn forandrer livet.</i></td></tr><tr><td>skifte</td><td>replace with another of the same kind</td><td><i>Jeg må skifte skjorte.</i> · <i>Vi skiftet dekk i går.</i></td></tr><tr><td>bytte</td><td>swap, exchange, switch</td><td><i>Kan vi bytte plass?</i> · <i>Jeg vil bytte denne jakka i en større.</i> · <i>Vi må bytte tog i Drammen.</i></td></tr></tbody></table></div><p class=\"qt\"><b>Quick test:</b> is it the same thing, but different? → <i>endre / forandre</i>. Is there another thing in its place? → <i>skifte / bytte</i>. Is there an exchange with a person or a shop? → <i>bytte</i>.</p><h2>Details</h2><ul><li>When something changes by itself, use <i>seg</i>: <i>Været endrer seg.</i> · <i>Hun har forandret seg mye.</i> (see <a href=\"#a2-reflexive\">Reflexive verbs</a>)</li><li><i>Endre</i> and <i>forandre</i> are often interchangeable: <i>Det endrer / forandrer alt.</i></li><li><i>Skifte</i> and <i>bytte</i> overlap in some expressions: <i>skifte / bytte jobb</i> · <i>skifte / bytte sengetøy</i>.</li><li>Change your mind = <i>ombestemme seg</i>: <i>Jeg har ombestemt meg.</i> Change money = <i>veksle</i>: <i>Kan du veksle 200 kroner?</i></li><li>Forms: endre – endret – har endret · forandre – forandret – har forandret · skifte – skiftet – har skiftet · bytte – byttet – har byttet</li></ul><h2>Common mistakes</h2><ul class=\"mist\"><li><s>Jeg må endre skjorte.</s> → <i>Jeg må skifte skjorte.</i></li><li><s>Kan vi endre plass?</s> → <i>Kan vi bytte plass?</i></li><li><s>Været forandrer ofte.</s> → <i>Været forandrer seg ofte.</i></li></ul>"
+  },
+  {
+   "id": "a2-miste-savne",
+   "lv": "A2",
+   "t": "Miste × Savne × Mangle",
+   "no": "",
+   "g": "Verbs often confused",
+   "gn": "Verb som ofte forveksles",
+   "h": "<p>English <i>miss</i> and <i>lose</i> cover several ideas that Norwegian keeps apart. With <b>miste</b>, something you had is gone. With <b>savne</b>, you feel the absence. With <b>mangle</b>, something is not there.</p><div class=\"tw\"><table data-c=\"3\"><thead><tr><th>Verb</th><th>Meaning</th><th>Examples</th></tr></thead><tbody><tr><td>miste</td><td>lose something or someone; drop by accident; miss a bus, train or plane</td><td><i>Jeg har mistet nøklene.</i> · <i>Hun mistet glasset i gulvet.</i> · <i>Vi mistet bussen.</i></td></tr><tr><td>savne</td><td>miss with feeling, wish someone or something were here</td><td><i>Jeg savner familien min.</i></td></tr><tr><td>mangle</td><td>lack, be missing</td><td><i>Det mangler en gaffel.</i> · <i>Vi mangler en stol.</i></td></tr><tr><td>gå glipp av</td><td>miss an event or a chance</td><td><i>Jeg gikk glipp av konserten.</i></td></tr><tr><td>bomme (på)</td><td>miss a target; get it wrong</td><td><i>Han bommet på målet.</i></td></tr></tbody></table></div><p class=\"qt\"><b>Quick test:</b> did I have it, and now I don't? → <i>miste</i>. Do I feel sad without it? → <i>savne</i>. Is it simply not there? → <i>mangle</i>. Was it an event or a chance? → <i>gå glipp av</i>.</p><h2>Details</h2><ul><li><i>Mangle</i> has two patterns: <i>Det mangler noe</i> (something is missing) and <i>Noen mangler noe</i> (someone lacks something): <i>Det mangler en gaffel.</i> · <i>Jeg mangler en gaffel.</i></li><li>Drop by accident = <i>miste</i>; let go = <i>slippe</i>: <i>Jeg mistet telefonen i gulvet.</i> · <i>Ikke slipp tauet!</i></li><li>For transport, <i>ikke rekke</i> (not make it in time) is also common: <i>Jeg mistet bussen.</i> · <i>Jeg rakk ikke bussen.</i></li><li>Lose a match or a game = <i>tape</i>: <i>Vi tapte kampen.</i></li><li>Forms: miste – mistet – har mistet · savne – savnet – har savnet · mangle – manglet – har manglet · gå glipp av – gikk glipp av – har gått glipp av · bomme – bommet – har bommet</li></ul><h2>Common mistakes</h2><ul class=\"mist\"><li>I miss you: <s>Jeg mister deg.</s> → <i>Jeg savner deg.</i></li><li><s>Jeg mistet konserten.</s> → <i>Jeg gikk glipp av konserten.</i></li><li><s>Jeg savnet bussen.</s> → <i>Jeg mistet bussen.</i></li><li><s>Vi mistet kampen.</s> → <i>Vi tapte kampen.</i></li></ul>"
   },
   {
    "id": "a2-ligge-legge",

@@ -1,12 +1,12 @@
 # Norsk Grammatikk
 
-[![Norsk Grammatikk: Norwegian grammar from A1 to B1, 101 topics, one page per topic](assets/thumbnail.png)](https://mvclima.github.io/norsk-grammatikk/)
+[![Norsk Grammatikk: Norwegian grammar from A1 to B1, 100+ topics, one page per topic](assets/thumbnail.png)](https://mvclima.github.io/norsk-grammatikk/)
 
 A free web app with Norwegian (Bokmål) grammar from A1 to B1, one page per topic, by **Marcus Lima** ([LinkedIn](https://www.linkedin.com/in/mvcarvalholima/)). It is the companion of [Norsk Flashcards](https://mvclima.github.io/norsk-flashcards/), which has exercises for the same grammar topics.
 
 **Live app:** https://mvclima.github.io/norsk-grammatikk/
 
-- **101 topics:** A1 (30), A2 (44), B1 (20) and Pronunciation (7), each with rules, tables, examples and common mistakes. The explanations are in English.
+- **100+ topics:** A1, A2, B1 and Pronunciation, each with rules, tables, examples and common mistakes. The explanations are in English.
 - **Side menu** by level, group and topic; related topics and previous / next on every page.
 - **Search** in every rule, table and example, also without special letters (*vaere* finds *være*).
 - **Saved** topics, and a shortcut to where you left off.
