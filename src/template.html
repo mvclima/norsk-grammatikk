@@ -54,7 +54,8 @@ nav.side{position:sticky;top:0;height:100vh;overflow-y:auto;overscroll-behavior:
 .side details a.on{background:var(--red);color:#fff;font-weight:600}
 .scrim{display:none}
 
-header{background:var(--red);color:#fff}
+/* the title bar stays in view and only the content below it scrolls; not on very low screens (phone on its side), where it would take most of the height */
+header{background:var(--red);color:#fff;position:sticky;top:0;z-index:10}@media(max-height:480px){header{position:static}}
 .band{max-width:872px;margin:0 auto;padding-inline:max(4vw,16px)}
 header .band{padding-block:16px 22px}
 .top{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:10px}
@@ -109,7 +110,7 @@ blockquote{margin:14px 0;background:var(--card);border:1px solid var(--line);bor
 @media(max-width:960px){.app{display:block}#menu{display:inline-grid}
 nav.side{position:fixed;inset:0 auto 0 0;height:auto;width:min(320px,86vw);visibility:hidden;transform:translateX(-105%);transition:transform .22s,visibility .22s}
 body.nav nav.side{transform:none;visibility:visible}body.nav{overflow:hidden}body.nav .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}}
-@media(max-width:560px){th,td{padding:9px 11px}table{font-size:15px}article>p:first-child{font-size:17.5px}}
+@media(max-width:560px){header .band{padding-block:10px 14px}.top{margin-bottom:6px}h1{font-size:25px}header p{margin-top:4px;font-size:15px;line-height:1.4}th,td{padding:9px 11px}table{font-size:15px}article>p:first-child{font-size:17.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -202,6 +203,9 @@ function pTopic(t){head(tt(t),st(t),`<a href="#${LV[t.lv].h}">${LV[t.lv][lang]}<
 
 /* ---- routing: plain #names, so every page has its own link ---- */
 const starUI=t=>{$('star').hidden=!t;if(t){const on=saved.includes(t.id);$('star').setAttribute('aria-pressed',on);$('star').setAttribute('aria-label',on?'Remove from Saved':'Save this topic');$('star').querySelector('path').setAttribute('fill',on?'currentColor':'none')}};
+/* height of the fixed title bar, so that jumps and keyboard focus never land under it */
+const bar=document.querySelector('header'),barH=()=>getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0,pad=()=>{document.documentElement.style.scrollPaddingTop=barH()+'px'};
+addEventListener('resize',pad);if(window.ResizeObserver)new ResizeObserver(pad).observe(bar);
 const pos={};let here='',click=false;history.scrollRestoration='manual';
 function route(keep){let h=location.hash.slice(1)||'home',t=BY[h],anchor='',lv=t&&t.lv;const m=h.match(/^(a1|a2|b1|pron)(-g\d+)?$/);
   if(m){lv=Object.keys(LV).find(l=>LV[l].h===m[1]);anchor=m[2]?h:''}else if(!t&&!['home','find','saved'].includes(h))h='home';
@@ -212,8 +216,8 @@ function route(keep){let h=location.hash.slice(1)||'home',t=BY[h],anchor='',lv=t
   if(h==='find'){results();if(!keep){const i=$('q');i.focus();i.setSelectionRange(q.length,q.length)}}
   if(keep)return;
   let y=click?0:pos[h]||0,el=anchor&&click?$(anchor):null;
-  if(t&&hot){const mk=markIn($('main').querySelector('article'),hot);if(mk){const d=mk.closest('tr,li,p,h2')||mk;y=Math.max(0,d.getBoundingClientRect().top+scrollY-innerHeight/3)}}
-  hot='';if(el)el.scrollIntoView();else scrollTo(0,y);if(click&&h!=='find'&&h!=='home')$('h').focus({preventScroll:true});click=false}
+  if(t&&hot){const mk=markIn($('main').querySelector('article'),hot);if(mk){const d=mk.closest('tr,li,p,h2')||mk;y=Math.max(0,d.getBoundingClientRect().top+scrollY-Math.max(innerHeight/3,barH()+16))}}
+  pad();hot='';if(el)el.scrollIntoView();else scrollTo(0,y);if(click&&h!=='find'&&h!=='home')$('h').focus({preventScroll:true});click=false}
 addEventListener('scroll',()=>{if(here)pos[here]=scrollY},{passive:true});
 addEventListener('hashchange',()=>{here='';route()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){click=true;hot=a.dataset.q?q:'';if(a.getAttribute('href')===location.hash){e.preventDefault();route()}}});
