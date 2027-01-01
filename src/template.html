@@ -259,3 +259,6 @@ window.addEventListener('appinstalled',()=>{done=true;dp=null;ui()});
 b.onclick=async()=>{if(dp){dp.prompt();try{const r=await dp.userChoice;if(r.outcome==='accepted')done=true}catch(e){}dp=null;ui()}else if(msg){tip.hidden=!tip.hidden}};
 }</script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<!-- visit counter, the same as in Norsk Flashcards: no cookies, no personal data -->
+<script data-goatcounter="https://mvclima.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>window.addEventListener('hashchange',()=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:location.pathname+location.hash})}catch(e){}})</script>

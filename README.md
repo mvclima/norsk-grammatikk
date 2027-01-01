@@ -25,6 +25,8 @@ A free web app with Norwegian (Bokmål) grammar from A1 to B1, one page per topi
 | `manifest.webmanifest`, `icons/` | Name, colours and icons for installation |
 | `assets/` | Icon source and the preview image for shared links |
 
+Visits are counted with [GoatCounter](https://www.goatcounter.com/), without cookies or personal data, in the same account as Norsk Flashcards.
+
 Topic ids (`a2-endre-bytte`) are the same as in Norsk Flashcards, and the two apps link to each other by them (`#a2-endre-bytte` here, `#grammar/a2-endre-bytte` there). If an id changes here, those links must change too. Saved topics and settings stay in the browser (`localStorage`, keys `ng-…`).
 
 ## How it was made
