@@ -8,7 +8,7 @@ A free web app with Norwegian (Bokmål) grammar from A1 to B1, one page per topi
 
 - **100+ topics:** A1, A2, B1 and Pronunciation, each with rules, tables, examples and common mistakes. The explanations are in English.
 - **Side menu** by level, group and topic; related topics and previous / next on every page.
-- **Search** in every rule, table and example, also without special letters (*vaere* finds *være*).
+- **Search** in every rule, table and example, also without special letters (*vaere* finds *være*), or for an exact expression in quotation marks (*"til og med"*).
 - **Saved** topics, and a shortcut to where you left off.
 - **NO / EN** switch for the titles, light and dark mode.
 - Works on phone and computer, can be installed as an app (**Install app** in the menu) and works offline. No account.

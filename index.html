@@ -151,9 +151,12 @@ const FOLD={'æ':'ae','ø':'o','å':'a','é':'e','ó':'o','ü':'u','’':"'",'�
 const fold=(s,ex)=>{let o='',m=[];for(let i=0;i<s.length;i++){let c=s[i].toLowerCase();if(!ex||c==='’')c=FOLD[c]||c;for(const x of c){o+=x;m.push(i)}}return[o,m]};
 const isL=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
 /* short words only match whole; longer ones match from the start of a word */
-const hits=(s,ws,ex)=>{const[f,m]=fold(s,ex),r=[];for(const w of ws){let i=-1,ok=false;while((i=f.indexOf(w,i+1))>-1){if(isL(f[i-1]))continue;if(w.length<4&&isL(f[i+w.length]))continue;ok=true;r.push([m[i],m[i+w.length-1]+1])}if(!ok)return null}return r.sort((a,b)=>a[0]-b[0])};
+const hits=(s,ws,ex)=>{const[f,m]=fold(s,ex),r=[];for(let w of ws){const end=w.endsWith(END);if(end)w=w.slice(0,-1);let i=-1,ok=false;while((i=f.indexOf(w,i+1))>-1){if(isL(f[i-1]))continue;if((end||w.length<4)&&isL(f[i+w.length]))continue;ok=true;r.push([m[i],m[i+w.length-1]+1])}if(!ok)return null}return r.sort((a,b)=>a[0]-b[0])};
 const paint=(s,r)=>{let o='',p=0;for(const[a,b]of r){if(a<p)continue;o+=esc(s.slice(p,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';p=b}return o+esc(s.slice(p))};
-const words=v=>{const ex=/[æøå]/i.test(v);return[fold(v.trim(),ex)[0].split(/\s+/).filter(w=>/[\p{L}\p{N}]/u.test(w)),ex]};
+/* text in quotation marks is one exact expression (END marks it: it must also end where a word ends); an open quotation mark counts up to the end, while the person is still typing */
+const END='\u0001',QM=/["“”„«»]/;
+const words=v=>{const ex=/[æøå]/i.test(v),ws=[],ok=w=>/[\p{L}\p{N}]/u.test(w),p=fold(v,ex)[0].split(QM);
+  p.forEach((s,i)=>{s=s.trim().replace(/\s+/g,' ');if(i%2){if(ok(s))ws.push(i<p.length-1?s+END:s)}else ws.push(...s.split(' ').filter(ok))});return[ws,ex]};
 let IX;const index=()=>IX||(IX=TP.map(t=>{const d=document.createElement('div');d.innerHTML=t.h;return{t,b:[...d.querySelectorAll('p,li,tr,h2')].filter(e=>!(e.tagName==='P'&&e.closest('li,td'))).map(e=>e.tagName==='TR'?[...e.cells].map(c=>c.textContent).filter(Boolean).join(' | '):e.textContent)}}));
 function find(v){const[ws,ex]=words(v);if(!ws.length)return[];const out=[];
   for(const{t,b}of index()){let s=0;const a=hits(t.t,ws,ex),n=t.no&&hits(t.no,ws,ex),g=hits(t.g+' '+t.gn,ws,ex);if(a)s+=a[0][0]===0?120:90;if(n)s+=70;if(g)s+=15;
@@ -164,7 +167,9 @@ function find(v){const[ws,ex]=words(v);if(!ws.length)return[];const out=[];
 const clip=(x,h)=>{if(x.length<170)return paint(x,h);const a=Math.max(0,h[0][0]-60),e=Math.min(x.length,a+165);return(a?'… ':'')+paint(x.slice(a,e),h.filter(r=>r[0]>=a&&r[1]<=e).map(r=>[r[0]-a,r[1]-a]))+(e<x.length?' …':'')};
 function markIn(root,v){const[ws,ex]=words(v);if(!ws.length)return null;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
   for(const n of ns){const r=ws.flatMap(w=>hits(n.data,[w],ex)||[]).sort((a,b)=>a[0]-b[0]);if(r.length){const s=document.createElement('span');s.innerHTML=paint(n.data,r);n.replaceWith(...s.childNodes)}}
-  return root.querySelector('mark')}
+  const m=root.querySelector('mark');if(m||!QM.test(v))return m;
+  /* the expression runs across differently styled pieces of text: mark its words in the first line that has it */
+  const el=[...root.querySelectorAll('p,li,tr,h2')].find(e=>hits(e.textContent,ws,ex));return el?markIn(el,v.replace(new RegExp(QM,'g'),' ')):null}
 
 /* ---- pieces ---- */
 const item=(t,n,c)=>`<li><a href="#${t.id}">${n?`<b class="n">${n}</b>`:''}<span>${esc(tt(t))}${st(t)?`<small lang="${lang==='no'?'en':'no'}">${esc(st(t))}</small>`:''}</span>${c?chip(t.lv):''}</a></li>`;
@@ -193,7 +198,7 @@ function pHome(){head('Norsk Grammatikk','Norwegian grammar (bokmål) from A1 to
 function pLevel(l){head(LV[l][lang],inLv(l).length+' topics, from simplest to most complex within each group',home);let n=0;
   return(l==='P'?`<p class="mutd">${esc(D.pron)}</p>`:'')+groups(l).map((g,k)=>`<section class="grp" id="${gid(l,k)}"><h2>${esc(gg(g[0]))}</h2><ul class="list">${g.map(t=>item(t,++n)).join('')}</ul></section>`).join('')}
 function pSaved(){head('Saved','Topics you marked to come back to',home);return saved.length?`<ul class="list">${saved.map(i=>item(BY[i],0,1)).join('')}</ul>`:'<p class="mutd">Nothing saved yet. Open a topic and tap the bookmark at the top of the page.</p>'}
-function results(){const r=find(q);$('res').innerHTML=!q.trim()?'<p class="mutd">Search in English or Norwegian. You can type without special letters: <b>vaere</b> finds <b>være</b>.</p>':r.length?`<p class="mutd">${r.length} ${r.length===1?'topic':'topics'}</p><ul class="list res">${r.map(({t,x})=>`<li><a href="#${t.id}" data-q="1"><span style="flex:1">${esc(tt(t))}${x.map(([s,h])=>`<span class="ex">${clip(s,h)}</span>`).join('')}</span>${chip(t.lv)}</a></li>`).join('')}</ul>`:`<p class="mutd">No topic has “${esc(q)}”. Try one word, or the basic form of it.</p>`}
+function results(){const r=find(q);$('res').innerHTML=!words(q)[0].length?'<p class="mutd">Search in English or Norwegian. You can type without special letters: <b>vaere</b> finds <b>være</b>. Use quotation marks for an exact expression: <b>"til og med"</b>.</p>':r.length?`<p class="mutd">${r.length} ${r.length===1?'topic':'topics'}</p><ul class="list res">${r.map(({t,x})=>`<li><a href="#${t.id}" data-q="1"><span style="flex:1">${esc(tt(t))}${x.map(([s,h])=>`<span class="ex">${clip(s,h)}</span>`).join('')}</span>${chip(t.lv)}</a></li>`).join('')}</ul>`:`<p class="mutd">No topic has “${esc(q.replace(new RegExp(QM,'g'),'').trim())}”${QM.test(q)?' as an exact expression. Try it without quotation marks.':'. Try one word, or the basic form of it.'}</p>`}
 function pFind(){head('Search','Every rule, table and example in the '+TP.length+' topics',home);return box()+'<div id="res" aria-live="polite"></div>'}
 function pTopic(t){head(tt(t),st(t),`<a href="#${LV[t.lv].h}">${LV[t.lv][lang]}</a> · <a href="#${gid(t.lv,groups(t.lv).findIndex(g=>g[0].g===t.g))}">${esc(gg(t))}</a>`);set('last',t.id);
   const p=TP[t.k-1],n=TP[t.k+1],r=[...REL[t.id]].map(i=>BY[i]).sort((a,b)=>a.k-b.k);
