@@ -2,7 +2,7 @@
 // Network first, so updates show up right away; the saved copy is used when offline.
 // Norsk Flashcards lives on the same address and shares the cache storage:
 // only this app's own caches (norsk-grammatikk-…) are ever deleted here.
-const PRE = 'norsk-grammatikk-', CACHE = PRE + 'd8473a12cb';
+const PRE = 'norsk-grammatikk-', CACHE = PRE + '6281e65022';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', e => {
